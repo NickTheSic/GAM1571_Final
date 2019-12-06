@@ -53,7 +53,7 @@ Game::~Game()
     delete m_pShaderColor;
     delete m_pShaderTexture;
 
-    delete FileContents;
+    delete[] FileContents;
 
     delete m_pImGuiManager;
 }

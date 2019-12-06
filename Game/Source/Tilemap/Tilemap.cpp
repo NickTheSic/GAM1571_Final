@@ -19,25 +19,44 @@ Tilemap::Tilemap(Game* game, char* filename, GLuint TextureID)
     m_pMesh = new Mesh();
     m_pMesh->GenerateSquare(m_TileSize.x, m_TileSize.y);
 
-    m_pShader = new fw::ShaderProgram("Data/Shaders/texture.vert", "Data/Shaders/texture.frag");
+    m_pShader = new fw::ShaderProgram("Data/Shaders/sheet.vert", "Data/Shaders/sheet.frag");
 
     // Create properties.
     cJSON* Files = cJSON_GetObjectItem(game->GetcJSON(), "Files");
-    cJSON* Floor = cJSON_GetObjectItem(Files, "Floor.png");
 
+    cJSON* Floor = cJSON_GetArrayItem(Files, 13);
+    
     float floorXPos = cJSON_GetObjectItem(Floor, "posx")->valueint;
+    float floorYPos = cJSON_GetObjectItem(Floor, "posy")->valueint;
+    float floorXUV = cJSON_GetObjectItem(Floor, "origw")->valueint;
+    float floorYUV = cJSON_GetObjectItem(Floor, "origh")->valueint;
 
     m_Props = new TileProperties[(int)TileType::NumTypes];
     m_Props[(int)TileType::Grass].m_pMesh = m_pMesh;
     m_Props[(int)TileType::Grass].m_pShader = m_pShader;
     m_Props[(int)TileType::Grass].m_TextureID = TextureID;
     m_Props[(int)TileType::Grass].Offset.x = floorXPos;
+    m_Props[(int)TileType::Grass].Offset.y = floorYPos;
+    m_Props[(int)TileType::Grass].Size.x = floorXUV;
+    m_Props[(int)TileType::Grass].Size.y = floorYUV;
     m_Props[(int)TileType::Grass].m_IsWalkable = true;
+
+    cJSON* Wall = cJSON_GetArrayItem(Files, 22);
+
+    float wallXPos = cJSON_GetObjectItem(Wall, "posx")->valueint;
+    float wallYPos = cJSON_GetObjectItem(Wall, "posy")->valueint;
+    float wallXUV = cJSON_GetObjectItem(Wall, "origw")->valueint;
+    float wallYUV = cJSON_GetObjectItem(Wall, "origh")->valueint;
 
     m_Props[(int)TileType::Wall].m_pMesh = m_pMesh;
     m_Props[(int)TileType::Wall].m_pShader = m_pShader;
     m_Props[(int)TileType::Wall].m_TextureID = TextureID;
     m_Props[(int)TileType::Wall].m_IsWalkable = false;
+    m_Props[(int)TileType::Wall].m_TextureID = TextureID;
+    m_Props[(int)TileType::Wall].Offset.x = wallXPos;
+    m_Props[(int)TileType::Wall].Offset.y = wallYPos;
+    m_Props[(int)TileType::Wall].Size.x = wallXUV;
+    m_Props[(int)TileType::Wall].Size.y = wallYUV;
 
     m_Layout = new TileType[m_MapSize.x * m_MapSize.y];
 
@@ -80,6 +99,7 @@ Tilemap::~Tilemap()
 
 void Tilemap::Draw(Camera* pCamera)
 {
+    GLuint program = m_pShader->GetProgram();
     for( int y=0; y<m_MapSize.y; y++ )
     {
         for( int x=0; x<m_MapSize.x; x++ )
@@ -90,6 +110,20 @@ void Tilemap::Draw(Camera* pCamera)
 
             vec2 pos( x * m_TileSize.x, y * m_TileSize.y );
             pos += m_TileSize / 2;
+
+            glUseProgram(program);
+
+            GLint uUV = glGetUniformLocation(program, "u_UVScale");
+            if (uUV != -1)
+            {
+                glUniform2f(uUV, pProp->Size.x / 256, pProp->Size.y / 128);
+            }
+
+            GLint uUVTrans = glGetUniformLocation(program, "u_UVTranslation");
+            if (uUVTrans != -1)
+            {
+                glUniform2f(uUVTrans, pProp->Offset.x / 256, pProp->Offset.y / 128);
+            }
 
             pProp->m_pMesh->Draw( pCamera, pProp->m_pShader, pos, pProp->m_TextureID );
         }
