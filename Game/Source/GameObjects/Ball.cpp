@@ -49,8 +49,8 @@ void Ball::Update(float deltaTime)
 
     float speed = 10;
 
-    Clamp(speedX, -speed, speed);
-    Clamp(speedY, -speed, speed);
+    //Clamp(speedX, -speed, speed);
+    //Clamp(speedY, -speed, speed);
 
     if (GetPosition().x < mapx + 3 && GetPosition().x > mapx - 3 && GetPosition().y < mapy + 3 && GetPosition().y > mapy -3)
     {
