@@ -1,0 +1,39 @@
+#ifndef __Ball_H__
+#define __Ball_H__
+
+#include "GameObject.h"
+
+class Game;
+
+class Ball : public GameObject
+{
+    const float BALL_SPEED_WHEN_HIT       = 120.0f; // Units per second
+    const float BALL_FRICTION             = 100.0f; // Units per second
+
+protected:
+    float m_Speed;
+    float m_Angle;
+
+    class Tilemap* m_pTilemap;
+    class Pathfinder* m_pPathfinder;
+    class Player* m_pPlayerRef;
+
+public:
+    Ball(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, GLuint textureID, fw::vec2 position);
+    ~Ball();
+
+    virtual void Update(float deltaTime);
+    
+    virtual void OnCollision(GameObject* pOtherGameObject);
+
+    void SetTilemap(Tilemap* t);
+    void SetPlayer(Player* p) { m_pPlayerRef = p; }
+    void SetPathfinder(Pathfinder* path) { m_pPathfinder = path; }
+
+    bool IsMovingToPos = false;
+    int m_pPathToFollow[6*6];
+    int PathSize;
+    int currentPathNode;
+};
+
+#endif //__Ball_H__
