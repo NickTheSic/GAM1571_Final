@@ -39,8 +39,8 @@ void Ball::Update(float deltaTime)
     int y = m_pPathToFollow[PathSize - currentPathNode] / mapSize.x;
     int x = m_pPathToFollow[PathSize - currentPathNode] % mapSize.x;
 
-    float mapy = (y * tileSize.y) + (tileSize.y * 0.5) - (3.6 * 0.6);
-    float mapx = (x * tileSize.x) + (tileSize.x * 0.5) - (3.6 * 0.6);
+    float mapy = (y * tileSize.y) + (tileSize.y * 0.5);// - (3.6 * 0.6);
+    float mapx = (x * tileSize.x) + (tileSize.x * 0.5);// - (3.6 * 0.6);
 
     vec2 newPos = GetPosition();
 
@@ -49,27 +49,40 @@ void Ball::Update(float deltaTime)
 
     float speed = 10;
 
-    //Clamp(speedX, -speed, speed);
-    //Clamp(speedY, -speed, speed);
-
-    if (GetPosition().x < mapx + 3 && GetPosition().x > mapx - 3 && GetPosition().y < mapy + 3 && GetPosition().y > mapy -3)
+    if (GetPosition().x < mapx + 3 
+        && GetPosition().x > mapx - 3
+        && GetPosition().y < mapy + 3 
+        && GetPosition().y > mapy -3)
     {
         currentPathNode++;
     }
+
     else
     {
-        if (speedX > 3)
-            newPos.x -= speed * deltaTime;
-        if (speedX < 3)
-            newPos.x += speed * deltaTime;
+        if (GetPosition().x > mapx + 2 || GetPosition().x < mapx - 2)
+        {
+            if (speedX > 1)
+                newPos.x -= speed * deltaTime;
+            if (speedX < 1)
+                newPos.x += speed * deltaTime;
+        }
 
-        if (speedY > 3)
-            newPos.y -= speed * deltaTime;
-        if (speedY < 3)
-            newPos.y += speed * deltaTime;
+        if (GetPosition().y > mapy + 2 || GetPosition().y < mapy - 2)
+        {
+            if (speedY > 1)
+                newPos.y -= speed * deltaTime;
+            if (speedY < 1)
+                newPos.y += speed * deltaTime;
+        }
     }
 
     SetPosition(newPos);
+
+    ImGui::Begin("Ball Stuff");
+    ImGui::Text("Position (%f, %f)", m_Position.x, m_Position.y);
+    ImGui::DragFloat("X", &m_Position.x);
+    ImGui::DragFloat("Y", &m_Position.y);
+    ImGui::End();
 
 }
 
