@@ -23,6 +23,7 @@ public:
 
     void GenerateTriangle();
     void GenerateCircle();
+    void GenerateSquare(float sizex, float sizey);
 
     fw::AABB GetBoundingBox() { return m_BoundingBox; }
 };

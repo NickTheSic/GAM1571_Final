@@ -45,12 +45,15 @@ Game::~Game()
     delete m_pPathfinder;
 
     glDeleteTextures( 1, &m_TextureBall );
+    glDeleteTextures(1, &m_TextureSheet);
 
     delete m_pMeshTriangle;
     delete m_pMeshCircle;
 
     delete m_pShaderColor;
     delete m_pShaderTexture;
+
+    delete FileContents;
 
     delete m_pImGuiManager;
 }
@@ -76,8 +79,11 @@ void Game::Init()
 
     // Load our textures.
     m_TextureBall = LoadTexture( "Data/Textures/SoccerBall.png" );
+    m_TextureSheet = LoadTexture("Data/Textures/Bomberman.png");
 
-    m_pTilemap = new Tilemap( "Data/JSON/Layout.json" );
+    LoadJsonSpriteSheetData();
+
+    m_pTilemap = new Tilemap(this, "Data/JSON/Layout.json", m_TextureSheet );
 
     m_pPathfinder = new Pathfinder(m_pTilemap, m_pTilemap->GetMapSize());
 
@@ -155,4 +161,10 @@ void Game::CheckForCollisions()
         m_pPlayer->OnCollision( m_pBall );
         m_pBall->OnCollision( m_pPlayer );
     }
+}
+
+void Game::LoadJsonSpriteSheetData()
+{
+    FileContents = fw::LoadCompleteFile( "Data/JSON/Bomberman.json", &fileLen );
+    sprRoot = cJSON_Parse(FileContents);
 }

@@ -3,24 +3,8 @@
 #include "Base/Mesh.h"
 #include "GameObjects/Camera.h"
 
-Tilemap::Tilemap(char* filename)
+Tilemap::Tilemap(Game* game, char* filename, GLuint TextureID)
 {
-    m_pMesh = new Mesh();
-    m_pMesh->GenerateCircle();
-
-    m_pShader = new fw::ShaderProgram( "Data/Shaders/texture.vert", "Data/Shaders/texture.frag" );
-
-    // Create properties.
-    m_Props = new TileProperties[(int)TileType::NumTypes];
-    m_Props[(int)TileType::Grass].m_pMesh = m_pMesh;
-    m_Props[(int)TileType::Grass].m_pShader = m_pShader;
-    m_Props[(int)TileType::Grass].m_TextureID = fw::LoadTexture( "Data/Textures/Font12.png" );
-    m_Props[(int)TileType::Grass].m_IsWalkable = true;
-
-    m_Props[(int)TileType::Wall].m_pMesh = m_pMesh;
-    m_Props[(int)TileType::Wall].m_pShader = m_pShader;
-    m_Props[(int)TileType::Wall].m_TextureID = fw::LoadTexture( "Data/Textures/SoccerBall.png" );
-    m_Props[(int)TileType::Wall].m_IsWalkable = false;
 
     // Load JSON layout file.
     long fileLen;    
@@ -31,6 +15,29 @@ Tilemap::Tilemap(char* filename)
     m_MapSize.y = cJSON_GetObjectItem( jRoot, "mapH" )->valueint;
     m_TileSize.x = (float)cJSON_GetObjectItem( jRoot, "tileW" )->valuedouble;
     m_TileSize.y = (float)cJSON_GetObjectItem( jRoot, "tileH" )->valuedouble;
+
+    m_pMesh = new Mesh();
+    m_pMesh->GenerateSquare(m_TileSize.x, m_TileSize.y);
+
+    m_pShader = new fw::ShaderProgram("Data/Shaders/texture.vert", "Data/Shaders/texture.frag");
+
+    // Create properties.
+    cJSON* Files = cJSON_GetObjectItem(game->GetcJSON(), "Files");
+    cJSON* Floor = cJSON_GetObjectItem(Files, "Floor.png");
+
+    float floorXPos = cJSON_GetObjectItem(Floor, "posx")->valueint;
+
+    m_Props = new TileProperties[(int)TileType::NumTypes];
+    m_Props[(int)TileType::Grass].m_pMesh = m_pMesh;
+    m_Props[(int)TileType::Grass].m_pShader = m_pShader;
+    m_Props[(int)TileType::Grass].m_TextureID = TextureID;
+    m_Props[(int)TileType::Grass].Offset.x = floorXPos;
+    m_Props[(int)TileType::Grass].m_IsWalkable = true;
+
+    m_Props[(int)TileType::Wall].m_pMesh = m_pMesh;
+    m_Props[(int)TileType::Wall].m_pShader = m_pShader;
+    m_Props[(int)TileType::Wall].m_TextureID = TextureID;
+    m_Props[(int)TileType::Wall].m_IsWalkable = false;
 
     m_Layout = new TileType[m_MapSize.x * m_MapSize.y];
 
@@ -52,6 +59,7 @@ Tilemap::Tilemap(char* filename)
             m_Layout[index] = type;
         }
     }
+
 
     delete[] fileContents;
 }

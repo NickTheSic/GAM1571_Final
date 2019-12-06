@@ -21,6 +21,8 @@ protected:
     Mesh* m_pMeshCircle;
     GLuint m_TextureBall;
 
+    GLuint m_TextureSheet;
+
     Tilemap* m_pTilemap;
 
     Player* m_pPlayer;
@@ -30,6 +32,10 @@ protected:
     class Pathfinder* m_pPathfinder;
 
     PlayerController* m_pController;
+
+    cJSON* sprRoot;
+    char* FileContents;
+    long fileLen;
 
 public:
     Game(fw::Framework* pFramework);
@@ -45,6 +51,10 @@ public:
     // Getters.
     float GetWorldWidth() { return 100.0f; }
     float GetWorldHeight() { return 100.0f; }
+
+    cJSON* GetcJSON() { return sprRoot; }
+
+    void LoadJsonSpriteSheetData();
 };
 
 #endif //__Game_H__

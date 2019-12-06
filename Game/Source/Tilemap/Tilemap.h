@@ -1,4 +1,5 @@
 #pragma once
+#include "Game.h"
 
 class Mesh;
 class Camera;
@@ -15,6 +16,8 @@ struct TileProperties
     Mesh* m_pMesh;
     fw::ShaderProgram* m_pShader;
     GLuint m_TextureID;
+    vec2 Offset;
+    vec2 Size;
     bool m_IsWalkable;
 };
 
@@ -31,7 +34,7 @@ protected:
     TileProperties* m_Props;
 
 public:
-    Tilemap(char* filename);
+    Tilemap(Game* game, char* filename, GLuint TextureID);
     virtual ~Tilemap();
 
     void Draw(Camera* pCamera);

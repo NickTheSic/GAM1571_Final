@@ -115,6 +115,39 @@ void Mesh::GenerateTriangle()
     m_BoundingBox.Set( vec2(-2,-4), vec2(2,4) );
 }
 
+void Mesh::GenerateSquare(float sizex, float sizey)
+{
+    // ATM this can only be called once, so we assert if it's called again with a VBO already allocated.
+    assert(m_VBO == 0);
+
+    // Vertex position info for a building.
+// VertexFormat vertices[] = {
+//     // Top
+//     VertexFormat(0.0f, 0.0f, 255, 0, 0, 255, 0, 0),
+//     VertexFormat(0.0f, sizey, 255, 0, 0, 255, 0, 1),
+//     VertexFormat(sizex, 0.0f, 255, 0, 0, 255, 1, 0),
+//     VertexFormat(0.0f, sizey, 255, 0, 0, 255, 0, 1),
+//     VertexFormat(sizex, 0.0f, 255, 0, 0, 255, 1, 0),
+//     VertexFormat(sizex, sizey, 255, 0, 0, 255, 1, 1),
+// };
+//
+    float hsizex = sizex / 2;
+    float hsizey = sizey / 2;
+
+    VertexFormat vertices[] = {
+        // Top
+        VertexFormat(-hsizex, -hsizey, 255, 0, 0, 255, 0, 0),
+        VertexFormat(-hsizex, hsizey, 255, 0, 0, 255, 0, 1),
+        VertexFormat(hsizex,  -hsizey, 255, 0, 0, 255, 1, 0),
+        VertexFormat(hsizex, hsizey, 255, 0, 0, 255, 1, 1),
+    };
+
+
+    Init(vertices, 4, GL_TRIANGLE_STRIP);
+
+    m_BoundingBox.Set(vec2(-hsizex, -hsizey), vec2(hsizex, hsizey));
+}
+
 void Mesh::GenerateCircle()
 {
     // ATM this can only be called once, so we assert if it's called again with a VBO already allocated.
