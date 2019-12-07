@@ -22,10 +22,14 @@ namespace fw
         TVec2 operator*(TYPE o) const { return TVec2( x * o, y * o ); }
         TVec2 operator/(TYPE o) const { return TVec2( x / o, y / o ); }
 
+		TVec2 operator/(TVec2 o) const { return TVec2(x / o.x, y / o.y); }
+
         void operator+=(const TVec2& o) { x += o.x, y += o.y; }
 
         void Set(TYPE nx, TYPE ny) { x = nx; y = ny; }
         TYPE Length() { return sqrtf( x*x + y*y ); }
+
+		
 
         void Normalize() { x /= Length(); y /= Length(); }
     };

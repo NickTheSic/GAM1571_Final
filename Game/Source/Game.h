@@ -9,6 +9,7 @@ class Mesh;
 class Player;
 class PlayerController;
 class Tilemap;
+class Spritesheet;
 
 class Game : public fw::GameCore
 {
@@ -33,9 +34,7 @@ protected:
 
     PlayerController* m_pController;
 
-    cJSON* sprRoot;
-    char* FileContents;
-    long fileLen;
+	Spritesheet* m_pSpriteSheet;
 
 public:
     Game(fw::Framework* pFramework);
@@ -52,9 +51,7 @@ public:
     float GetWorldWidth() { return 100.0f; }
     float GetWorldHeight() { return 100.0f; }
 
-    cJSON* GetcJSON() { return sprRoot; }
-
-    void LoadJsonSpriteSheetData();
+	Spritesheet* GetSpritesheetData() { return m_pSpriteSheet; }
 };
 
 #endif //__Game_H__

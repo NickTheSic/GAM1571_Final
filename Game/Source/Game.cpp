@@ -9,6 +9,7 @@
 #include "GameObjects/PlayerController.h"
 #include "Tilemap/Tilemap.h"
 #include "Tilemap/Pathfinder.h"
+#include "Base/Spritesheet.h"
 
 using namespace fw;
 
@@ -29,6 +30,7 @@ Game::Game(Framework* pFramework)
     m_pCamera = nullptr;
     m_pBall = nullptr;
     m_pPathfinder = nullptr;
+	m_pSpriteSheet = nullptr;
 
     m_pController = new PlayerController();
 }
@@ -43,6 +45,7 @@ Game::~Game()
 
     delete m_pTilemap;
     delete m_pPathfinder;
+	delete m_pSpriteSheet;
 
     glDeleteTextures( 1, &m_TextureBall );
     glDeleteTextures(1, &m_TextureSheet);
@@ -52,8 +55,6 @@ Game::~Game()
 
     delete m_pShaderColor;
     delete m_pShaderTexture;
-
-    delete[] FileContents;
 
     delete m_pImGuiManager;
 }
@@ -81,7 +82,8 @@ void Game::Init()
     m_TextureBall = LoadTexture( "Data/Textures/SoccerBall.png" );
     m_TextureSheet = LoadTexture("Data/Textures/Bomberman.png");
 
-    LoadJsonSpriteSheetData();
+	//Have to make the sprite sheet before I try to use it
+	m_pSpriteSheet = new Spritesheet("Data/JSON/Bomberman.json");
 
     m_pTilemap = new Tilemap(this, "Data/JSON/Layout.json", m_TextureSheet );
 
@@ -161,10 +163,4 @@ void Game::CheckForCollisions()
         m_pPlayer->OnCollision( m_pBall );
         m_pBall->OnCollision( m_pPlayer );
     }
-}
-
-void Game::LoadJsonSpriteSheetData()
-{
-    FileContents = fw::LoadCompleteFile( "Data/JSON/Bomberman.json", &fileLen );
-    sprRoot = cJSON_Parse(FileContents);
 }
