@@ -20,7 +20,7 @@ Player::Player(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, GLuint text
 , m_pSpriteSheet( sheet)
 {
 	m_CurrentFrame = 0;
-	playerState = State::Down;
+	playerState = PlayerDirection::Down;
 }
     
 Player::~Player()
@@ -59,28 +59,28 @@ void Player::Update(float deltaTime)
 	if (m_pController->m_Up)
 	{
 		dir.y = 1;
-		playerState = State::Up;
+		playerState = PlayerDirection::Up;
 	}
 
     if( m_pController->m_Down )
 	{ 
 		dir.y = -1;
-		playerState = State::Down;
+		playerState = PlayerDirection::Down;
 	}
     if( m_pController->m_Left )
     { 
 		dir.x = -1;
-		playerState = State::Left;
+		playerState = PlayerDirection::Left;
 	}
 	if (m_pController->m_Right)
 	{
 		dir.x = 1;
-		playerState = State::Right;
+		playerState = PlayerDirection::Right;
 	}
 
 	float animSpeed = deltaTime * 5;
 
-	if (playerState == State::Up)
+	if (playerState == PlayerDirection::Up)
 	{
 		if (dir.x == 0 && dir.y == 0)
 		{
@@ -93,7 +93,7 @@ void Player::Update(float deltaTime)
 		}
 	}
 
-	if (playerState == State::Right)
+	if (playerState == PlayerDirection::Right)
 	{
 		if (dir.x == 0 && dir.y == 0)
 		{
@@ -106,7 +106,7 @@ void Player::Update(float deltaTime)
 		}
 	}
 
-	if (playerState == State::Left)
+	if (playerState == PlayerDirection::Left)
 	{
 		if (dir.x == 0 && dir.y == 0)
 		{
@@ -119,7 +119,7 @@ void Player::Update(float deltaTime)
 		}
 	}
 
-	if (playerState == State::Down)
+	if (playerState == PlayerDirection::Down)
 	{
 		if (dir.x == 0 && dir.y == 0)
 		{

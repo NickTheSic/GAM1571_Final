@@ -52,6 +52,8 @@ public:
     float GetWorldHeight() { return 100.0f; }
 
 	Spritesheet* GetSpritesheetData() { return m_pSpriteSheet; }
+    Player* GetPlayer() { return m_pPlayer; }
+
 };
 
 #endif //__Game_H__

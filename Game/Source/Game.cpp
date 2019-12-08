@@ -94,6 +94,7 @@ void Game::Init()
     m_pCamera = new Camera( this, vec2( 50, 50 ), vec2( 1/(GetWorldWidth()/2), 1/(GetWorldHeight()/2) ) );
     m_pBall = new Ball( this, m_pMeshTriangle, m_pShaderTexture, m_TextureSheet, vec2( 20, 20 ), m_pSpriteSheet );
     m_pBall->SetTilemap(m_pTilemap);
+    m_pBall->SetPathfinder(m_pPathfinder);
 }
 
 void Game::OnEvent(Event* pEvent)
@@ -115,25 +116,25 @@ void Game::Update(float deltaTime)
     m_pPlayer->Update( deltaTime );
     m_pCamera->Update( deltaTime );
 
-    vec2 pPos = m_pPlayer->GetPosition();
-    vec2 ePos = m_pBall->GetPosition();
-    vec2 tileSize = m_pTilemap->GetTileSize();
-    int sx = ePos.x / tileSize.x;
-    int sy = ePos.y / tileSize.y;
-    int ex = pPos.x / tileSize.x;
-    int ey = pPos.y / tileSize.y;
+    //vec2 pPos = m_pPlayer->GetPosition();
+    //vec2 ePos = m_pBall->GetPosition();
+    //vec2 tileSize = m_pTilemap->GetTileSize();
+    //int sx = ePos.x / tileSize.x;
+    //int sy = ePos.y / tileSize.y;
+    //int ex = pPos.x / tileSize.x;
+    //int ey = pPos.y / tileSize.y;
 
-    if (m_pBall->IsMovingToPos == false)
-    {
-        if (m_pPathfinder->FindPath(sx, sy, ex, ey))
-        {
-            m_pBall->PathSize = m_pPathfinder->GetPath(m_pBall->m_pPathToFollow, 36, ex, ey);
-            m_pBall->currentPathNode = 1;
-            m_pBall->IsMovingToPos = true;
-        }
-    }
+    //if (m_pBall->IsMovingToPos == false)
+    //{
+    //    if (m_pPathfinder->FindPath(sx, sy, ex, ey))
+    //    {
+    //        m_pBall->PathSize = m_pPathfinder->GetPath(m_pBall->m_pPathToFollow, 36, ex, ey);
+    //        m_pBall->currentPathNode = 1;
+    //        m_pBall->IsMovingToPos = true;
+    //    }
+    //}
     
-    if (m_pBall->IsMovingToPos)
+    //if (m_pBall->IsMovingToPos)
     {
         m_pBall->Update(deltaTime);
     }

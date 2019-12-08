@@ -5,7 +5,22 @@
 
 class Game;
 
-typedef void (Ball::*AIStateFunc)(float delta);
+typedef void (GameObject::*AIStateFunc)(float delta);
+
+enum class Direction : unsigned char
+{
+    Up,
+    Down,
+    Left,
+    Right,
+};
+
+enum class State : unsigned char
+{
+    Idle,
+    Searching,
+    Walking,
+};
 
 class Ball : public GameObject
 {
@@ -21,11 +36,19 @@ protected:
     class Player* m_pPlayerRef;
 	class Spritesheet* m_pSpriteSheet;
 
+    float Timer;
+
+    float m_CurrentFrame;
+
+    State m_State;
+    Direction m_Direction;
+
 public:
     Ball(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, GLuint textureID, fw::vec2 position, class Spritesheet* sheet);
     ~Ball();
 
     virtual void Update(float deltaTime);
+    virtual void Draw(class Camera* cam);
     
     virtual void OnCollision(GameObject* pOtherGameObject);
 
@@ -38,13 +61,13 @@ public:
     int PathSize;
     int currentPathNode;
 
-	//AIStateFunc* m_currentState;
-	/*
-	void FindingPath
-	void FollowingPath
-	void Waiting
-	*/
-	
+    void SwitchState(State state);
+
+	AIStateFunc m_currentStateFunc;
+
+    void FindingPath(float delta);
+	void FollowingPath(float delta);
+	void Waiting(float delta);
 
 };
 

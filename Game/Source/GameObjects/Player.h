@@ -7,7 +7,7 @@ class Mesh;
 class PlayerController;
 class Tilemap;
 
-enum class State : char
+enum class PlayerDirection : char
 {
 	Up,
 	Down,
@@ -31,7 +31,7 @@ public:
 
 	void Draw(class Camera* cam);
 
-	State playerState;
+    PlayerDirection playerState;
 
     virtual void Update(float deltaTime);
     bool FitsOnTilemap(vec2 newPos);
