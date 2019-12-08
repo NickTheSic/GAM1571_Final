@@ -8,6 +8,7 @@
 #include "GameObjects/PlayerController.h"
 #include "Tilemap/Tilemap.h"
 #include "Base/Spritesheet.h"
+#include "Camera.h"
 
 using namespace fw;
 
@@ -18,10 +19,34 @@ Player::Player(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, GLuint text
 , m_pController( pController )
 , m_pSpriteSheet( sheet)
 {
+	m_CurrentFrame = 0;
+	playerState = State::Down;
 }
     
 Player::~Player()
 {
+}
+
+void Player::Draw(Camera* cam)
+{
+	GLuint program = m_pShader->GetProgram();
+
+	int index = (int)m_CurrentFrame;
+
+		glUseProgram(program);
+
+	GLint uUV = glGetUniformLocation(program, "u_UVTranslation");
+	if (uUV != -1)
+	{
+		glUniform2f(uUV, m_pSpriteSheet->GetScaledUVTranslation(index).x, m_pSpriteSheet->GetScaledUVTranslation(index).y);
+	}
+
+	GLint uUVTrans = glGetUniformLocation(program, "u_UVScale");
+	if (uUVTrans != -1)
+	{
+		glUniform2f(uUVTrans, m_pSpriteSheet->GetScaledUVScale(index).x, m_pSpriteSheet->GetScaledUVScale(index).y);
+	}
+	GameObject::Draw(cam);
 }
 
 void Player::Update(float deltaTime)
@@ -31,14 +56,81 @@ void Player::Update(float deltaTime)
     float speed = 30;
     vec2 dir( 0, 0 );
 
-    if( m_pController->m_Up )
-        dir.y = 1;
+	if (m_pController->m_Up)
+	{
+		dir.y = 1;
+		playerState = State::Up;
+	}
+
     if( m_pController->m_Down )
-        dir.y = -1;
+	{ 
+		dir.y = -1;
+		playerState = State::Down;
+	}
     if( m_pController->m_Left )
-        dir.x = -1;
-    if( m_pController->m_Right )
-        dir.x = 1;
+    { 
+		dir.x = -1;
+		playerState = State::Left;
+	}
+	if (m_pController->m_Right)
+	{
+		dir.x = 1;
+		playerState = State::Right;
+	}
+
+	float animSpeed = deltaTime * 5;
+
+	if (playerState == State::Up)
+	{
+		if (dir.x == 0 && dir.y == 0)
+		{
+			m_CurrentFrame = 9;
+		}
+		else
+		{
+			m_CurrentFrame += animSpeed;
+			if (m_CurrentFrame < 9 || m_CurrentFrame > 11.9) m_CurrentFrame = 9;
+		}
+	}
+
+	if (playerState == State::Right)
+	{
+		if (dir.x == 0 && dir.y == 0)
+		{
+			m_CurrentFrame = 6;
+		}
+		else
+		{
+			m_CurrentFrame += animSpeed;
+			if (m_CurrentFrame < 6 || m_CurrentFrame > 8.9) m_CurrentFrame = 6;
+		}
+	}
+
+	if (playerState == State::Left)
+	{
+		if (dir.x == 0 && dir.y == 0)
+		{
+			m_CurrentFrame = 3;
+		}
+		else
+		{
+			m_CurrentFrame += animSpeed;
+			if (m_CurrentFrame < 3 || m_CurrentFrame > 5.9) m_CurrentFrame = 3;
+		}
+	}
+
+	if (playerState == State::Down)
+	{
+		if (dir.x == 0 && dir.y == 0)
+		{
+			m_CurrentFrame = 0;
+		}
+		else
+		{
+			m_CurrentFrame += animSpeed;
+			if (m_CurrentFrame < 0 || m_CurrentFrame > 2.9) m_CurrentFrame = 0;
+		}
+	}
 
     // X check.
     vec2 newPosition = m_Position + vec2(dir.x, 0) * speed * deltaTime;

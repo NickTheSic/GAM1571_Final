@@ -36,7 +36,7 @@ Spritesheet::~Spritesheet()
 vec2 Spritesheet::GetUVScale(int index)
 {
 	//If I assert then the program stops, but it is a way to error check
-	assert(index < UVScales.size() && index > 0 && UVScales.size() != 0);
+	assert(index < UVScales.size() && index >= 0 && UVScales.size() != 0);
 
 	return UVScales.at(index);
 }
@@ -44,7 +44,7 @@ vec2 Spritesheet::GetUVScale(int index)
 vec2 Spritesheet::GetUVTranslation(int index)
 {
 	//If I assert then the program stops, but it is a way to error check
-	assert(index < UVTranslations.size() && index > 0 && UVScales.size() != 0);
+	assert(index < UVTranslations.size() && index >= 0 && UVScales.size() != 0);
 
 	return UVTranslations.at(index);
 }

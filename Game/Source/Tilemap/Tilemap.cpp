@@ -39,10 +39,10 @@ Tilemap::Tilemap(Game* game, char* filename, GLuint TextureID)
     m_Props[(int)TileType::Grass].Size.y = floorYUV;
     m_Props[(int)TileType::Grass].m_IsWalkable = true;
 
-    float wallXUV = game->GetSpritesheetData()->GetScaledUVScale(20).x;
-	float wallYUV = game->GetSpritesheetData()->GetScaledUVScale(20).y;
-	float wallXPos = game->GetSpritesheetData()->GetScaledUVTranslation(20).x;
-	float wallYPos = game->GetSpritesheetData()->GetScaledUVTranslation(20).y;
+    float wallXUV = game->GetSpritesheetData()->GetScaledUVScale(22).x;
+	float wallYUV = game->GetSpritesheetData()->GetScaledUVScale(22).y;
+	float wallXPos = game->GetSpritesheetData()->GetScaledUVTranslation(22).x;
+	float wallYPos = game->GetSpritesheetData()->GetScaledUVTranslation(22).y;
 
     m_Props[(int)TileType::Wall].m_pMesh = m_pMesh;
     m_Props[(int)TileType::Wall].m_pShader = m_pShader;
