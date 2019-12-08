@@ -7,13 +7,15 @@
 #include "Tilemap/Pathfinder.h"
 #include "Tilemap/Tilemap.h"
 #include "GameObjects/Player.h"
+#include "Base/Spritesheet.h"
 
 using namespace fw;
 
-Ball::Ball(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, GLuint textureID, fw::vec2 position)
+Ball::Ball(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, GLuint textureID, fw::vec2 position, Spritesheet* sheet)
 : GameObject( pGame, pMesh, pShader, textureID, position )
 , m_Speed( 0 )
 , m_Angle( 0 )
+, m_pSpriteSheet(sheet)
 {
     m_pTilemap = nullptr;
     m_pPathfinder = nullptr;

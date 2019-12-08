@@ -17,9 +17,10 @@ protected:
     class Tilemap* m_pTilemap;
     class Pathfinder* m_pPathfinder;
     class Player* m_pPlayerRef;
+	class Spritesheet* m_pSpriteSheet;
 
 public:
-    Ball(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, GLuint textureID, fw::vec2 position);
+    Ball(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, GLuint textureID, fw::vec2 position, class Spritesheet* sheet);
     ~Ball();
 
     virtual void Update(float deltaTime);

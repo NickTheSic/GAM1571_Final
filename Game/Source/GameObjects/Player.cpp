@@ -7,14 +7,16 @@
 #include "GameObjects/Player.h"
 #include "GameObjects/PlayerController.h"
 #include "Tilemap/Tilemap.h"
+#include "Base/Spritesheet.h"
 
 using namespace fw;
 
-Player::Player(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, GLuint textureID, fw::vec2 position, int playerNum, Tilemap* pTilemap, PlayerController* pController)
+Player::Player(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, GLuint textureID, fw::vec2 position, int playerNum, Tilemap* pTilemap, PlayerController* pController, Spritesheet* sheet)
 : GameObject( pGame, pMesh, pShader, textureID, position )
 , m_PlayerNumber( playerNum )
 , m_pTilemap( pTilemap )
 , m_pController( pController )
+, m_pSpriteSheet( sheet)
 {
 }
     

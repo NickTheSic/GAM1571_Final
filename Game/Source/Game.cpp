@@ -90,9 +90,9 @@ void Game::Init()
     m_pPathfinder = new Pathfinder(m_pTilemap, m_pTilemap->GetMapSize());
 
     // Create our GameObjects.
-    m_pPlayer = new Player( this, m_pMeshTriangle, m_pShaderColor, m_TextureBall, vec2( 30, 50 ), 0, m_pTilemap, m_pController );
+    m_pPlayer = new Player( this, m_pMeshTriangle, m_pShaderColor, m_TextureBall, vec2( 30, 50 ), 0, m_pTilemap, m_pController, m_pSpriteSheet );
     m_pCamera = new Camera( this, vec2( 50, 50 ), vec2( 1/(GetWorldWidth()/2), 1/(GetWorldHeight()/2) ) );
-    m_pBall = new Ball( this, m_pMeshCircle, m_pShaderTexture, m_TextureBall, vec2( 20, 20 ) );
+    m_pBall = new Ball( this, m_pMeshCircle, m_pShaderTexture, m_TextureBall, vec2( 20, 20 ), m_pSpriteSheet );
     m_pBall->SetTilemap(m_pTilemap);
 }
 
