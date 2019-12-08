@@ -5,6 +5,8 @@
 
 class Game;
 
+typedef void (GameObject::* AIStateFunc)(float delta);
+
 class Ball : public GameObject
 {
     const float BALL_SPEED_WHEN_HIT       = 120.0f; // Units per second
