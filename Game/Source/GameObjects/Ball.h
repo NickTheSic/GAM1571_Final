@@ -5,7 +5,7 @@
 
 class Game;
 
-typedef void (GameObject::* AIStateFunc)(float delta);
+typedef void (Ball::*AIStateFunc)(float delta);
 
 class Ball : public GameObject
 {
@@ -37,6 +37,15 @@ public:
     int m_pPathToFollow[6*6];
     int PathSize;
     int currentPathNode;
+
+	//AIStateFunc* m_currentState;
+	/*
+	void FindingPath
+	void FollowingPath
+	void Waiting
+	*/
+	
+
 };
 
 #endif //__Ball_H__
